@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@keyframes farm-cloud-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -2px, 0);
+  }
+}
+
+@keyframes farm-gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes farm-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes farm-bird-flap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.32);
+  }
+}
+
+@keyframes farm-butterfly-flap {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(0.35) scaleY(1.06);
+  }
+}
+
+.animate-farm-cloud {
+  animation: farm-cloud-drift 14s ease-in-out infinite;
+}
+
+.animate-farm-float {
+  animation: farm-gentle-float 4.5s ease-in-out infinite;
+}
+
+.animate-farm-toast {
+  animation: farm-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-farm-bird-flap {
+  transform-origin: center;
+  animation: farm-bird-flap 0.85s ease-in-out infinite;
+}
+
+.animate-farm-butterfly-flap {
+  transform-origin: center;
+  animation: farm-butterfly-flap 0.42s ease-in-out infinite;
+}
+
+@keyframes farm-star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.1);
+  }
+}
+
+.animate-farm-star {
+  animation: farm-star-twinkle 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   UNIFIED NIGHT MODE OVERRIDES (html.theme-night)
+   Preserves day palette 100% when .theme-night is absent.
+   ========================================================= */
+.theme-night {
+  color-scheme: dark;
+}
+
+/* Header & Bottom Nav glass */
+.theme-night .bg-\[\#FCFBF6\]\/92 {
+  background-color: rgba(15, 22, 46, 0.92);
+}
+.theme-night .bg-\[\#FCFBF6\]\/95 {
+  background-color: rgba(15, 22, 46, 0.95);
+}
+
+/* Primary Card & Panel Surfaces -> Deep Navy & Midnight Blue */
+.theme-night .bg-\[\#FFFDF8\],
+.theme-night .bg-\[\#FAFDF9\],
+.theme-night .bg-\[\#FFFDFB\],
+.theme-night .bg-\[\#FFFBF9\],
+.theme-night .bg-\[\#FFFEF7\],
+.theme-night .bg-white {
+  background-color: #151E3B;
+}
+
+/* Secondary / Muted Card & Locked Surfaces -> Midnight Indigo */
+.theme-night .bg-\[\#F8F9F4\],
+.theme-night .bg-\[\#FAFBF7\],
+.theme-night .bg-\[\#F5F7EE\],
+.theme-night .bg-\[\#F5F8F0\],
+.theme-night .bg-\[\#F6F8F1\],
+.theme-night .bg-\[\#F6F8F3\],
+.theme-night .bg-\[\#F8FCF9\],
+.theme-night .bg-\[\#F2F5EC\],
+.theme-night .bg-\[\#F1F5EE\],
+.theme-night .bg-\[\#F0F2EC\] {
+  background-color: #1A2444;
+}
+
+/* Accent & Tinted Strips -> Soft Purple / Midnight Blue */
+.theme-night .bg-\[\#E5ECD9\],
+.theme-night .bg-\[\#EFF2EA\],
+.theme-night .bg-\[\#EFF4EA\],
+.theme-night .bg-\[\#EFF5EB\],
+.theme-night .bg-\[\#EAEFE3\],
+.theme-night .bg-\[\#EAEFE4\],
+.theme-night .bg-\[\#EAF1E4\],
+.theme-night .bg-\[\#E2EDE0\],
+.theme-night .bg-\[\#E2E9DC\],
+.theme-night .bg-\[\#E3ECE2\],
+.theme-night .bg-\[\#E6EDE0\],
+.theme-night .bg-\[\#DFE5D6\],
+.theme-night .bg-\[\#CBD5C5\] {
+  background-color: #202C52;
+}
+
+.theme-night .bg-\[\#EEF6EF\],
+.theme-night .bg-\[\#EEF8F1\],
+.theme-night .bg-\[\#EFF7F2\],
+.theme-night .bg-\[\#F3FBF5\],
+.theme-night .bg-\[\#E1F2E7\],
+.theme-night .bg-\[\#E2F3E9\],
+.theme-night .bg-\[\#D7EEDF\] {
+  background-color: #17333A;
+}
+
+.theme-night .bg-\[\#FFF7E8\],
+.theme-night .bg-\[\#FEF9E3\],
+.theme-night .bg-\[\#FDF6E8\],
+.theme-night .bg-\[\#FDEFD9\],
+.theme-night .bg-\[\#FEF3C7\],
+.theme-night .bg-\[\#EFE7D6\] {
+  background-color: #2B2542;
+}
+
+.theme-night .bg-\[\#FDF0EA\],
+.theme-night .bg-\[\#FDF2F7\],
+.theme-night .bg-\[\#FFF9F6\],
+.theme-night .bg-\[\#FEECE8\] {
+  background-color: #2E1F38;
+}
+
+.theme-night .bg-\[\#D7E0CB\]\/70 {
+  background-color: rgba(51, 65, 115, 0.55);
+}
+
+.theme-night .bg-\[\#FEF3C7\]\/70 {
+  background-color: rgba(65, 53, 99, 0.7);
+}
+
+.theme-night .bg-\[\#FEE4E2\]\/70 {
+  background-color: rgba(127, 29, 29, 0.4);
+}
+
+/* Gradient Card Overrides (Achievement link on Home, Toast Banner, Level-Up Banner) */
+.theme-night .from-\[\#FFFDF7\].to-\[\#FEF7DF\],
+.theme-night .from-\[\#FFFDF7\].to-\[\#FEF5D6\] {
+  --tw-gradient-from: #1D2549;
+  --tw-gradient-to: #2A2552;
+}
+.theme-night .from-\[\#EEF8F1\].to-\[\#FFFDF8\] {
+  --tw-gradient-from: #16333A;
+  --tw-gradient-to: #151E3B;
+}
+
+/* Hover Backgrounds */
+.theme-night .hover\:bg-\[\#EFF5EB\]:hover,
+.theme-night .hover\:bg-\[\#F6F8F3\]:hover,
+.theme-night .hover\:bg-\[\#F1F5EE\]:hover,
+.theme-night .hover\:bg-\[\#EAEFE4\]:hover,
+.theme-night .hover\:bg-\[\#EFF4EA\]:hover,
+.theme-night .hover\:bg-\[\#E2EDE0\]:hover {
+  background-color: #263561;
+}
+
+.theme-night .hover\:bg-\[\#FDF6E8\]:hover,
+.theme-night .hover\:bg-\[\#FEF3C7\]\/70:hover,
+.theme-night .hover\:bg-\[\#FDE9A8\]\/60:hover {
+  background-color: #322A54;
+}
+
+/* Borders & Dividers */
+.theme-night .border-\[\#D7E0CB\],
+.theme-night .border-\[\#D8DFCF\],
+.theme-night .border-\[\#D8E2CE\],
+.theme-night .border-\[\#D2DEC5\],
+.theme-night .border-\[\#D2DAC8\],
+.theme-night .border-\[\#D4DEC8\],
+.theme-night .border-\[\#DCE2D4\],
+.theme-night .border-\[\#DCE4D5\],
+.theme-night .border-\[\#C8D7BD\],
+.theme-night .border-\[\#C8D8BF\],
+.theme-night .border-\[\#C9DEC9\],
+.theme-night .border-\[\#CBDCC9\],
+.theme-night .border-\[\#E0E6D8\],
+.theme-night .border-\[\#E2E8DA\],
+.theme-night .border-\[\#E4EBDA\],
+.theme-night .border-\[\#E8EEE1\],
+.theme-night .border-\[\#EDF2E8\] {
+  border-color: #2E3B68;
+}
+
+.theme-night .border-\[\#9FD3B1\],
+.theme-night .border-\[\#9AD3AF\],
+.theme-night .border-\[\#8AC9A1\],
+.theme-night .border-\[\#7CC799\],
+.theme-night .border-\[\#B8DFC6\],
+.theme-night .border-\[\#C4DEC8\],
+.theme-night .border-\[\#C8DEC9\],
+.theme-night .border-\[\#CBE6D4\],
+.theme-night .border-\[\#E1EFE5\] {
+  border-color: #2C5E5A;
+}
+
+.theme-night .border-\[\#E5D3A7\],
+.theme-night .border-\[\#DFAF3E\],
+.theme-night .border-\[\#E5D4B5\],
+.theme-night .border-\[\#E5D5B5\],
+.theme-night .border-\[\#E6D4B5\],
+.theme-night .border-\[\#E7D4B5\],
+.theme-night .border-\[\#E4D3B1\],
+.theme-night .border-\[\#EADBA3\],
+.theme-night .border-\[\#EEE6D5\],
+.theme-night .border-\[\#EED083\],
+.theme-night .border-\[\#EED09D\],
+.theme-night .border-\[\#F2D58B\],
+.theme-night .border-\[\#D7C098\] {
+  border-color: #4D4270;
+}
+
+.theme-night .border-\[\#E6C8BC\],
+.theme-night .border-\[\#E8CAD8\],
+.theme-night .border-\[\#E8C5BA\],
+.theme-night .border-\[\#E8A09A\] {
+  border-color: #5C3B5B;
+}
+
+.theme-night .divide-\[\#E8EEE3\] > :not(:last-child),
+.theme-night .divide-\[\#EDF2E8\] > :not(:last-child) {
+  border-color: #263259;
+}
+
+/* Primary & Secondary Typography -> High-Contrast Cool Moonlight & Lavender-Slate */
+.theme-night .text-\[\#1B2A1E\],
+.theme-night .text-\[\#2F5233\],
+.theme-night .text-\[\#3A4A3D\] {
+  color: #EEF2FF;
+}
+
+.theme-night .text-\[\#3C5C43\],
+.theme-night .text-\[\#3F5342\],
+.theme-night .text-\[\#435345\],
+.theme-night .text-\[\#4C6250\],
+.theme-night .text-\[\#4C6651\],
+.theme-night .text-\[\#4F6151\],
+.theme-night .text-\[\#526354\] {
+  color: #C7D2FE;
+}
+
+.theme-night .text-\[\#5A6B5C\],
+.theme-night .text-\[\#5D6D5F\],
+.theme-night .text-\[\#627264\],
+.theme-night .text-\[\#667668\],
+.theme-night .text-\[\#6B7B6D\],
+.theme-night .text-\[\#6E7F70\],
+.theme-night .text-\[\#7A8A7B\],
+.theme-night .text-\[\#6B6352\],
+.theme-night .text-\[\#6B5A42\],
+.theme-night .text-\[\#6F532A\],
+.theme-night .text-\[\#6F5829\],
+.theme-night .text-\[\#9A8B68\] {
+  color: #9FB0D8;
+}
+
+.theme-night .hover\:text-\[\#1B2A1E\]:hover {
+  color: #FFFFFF;
+}
+
+/* Accent Emerald & Warm Gold Readability on Dark Navy */
+.theme-night .text-\[\#1F7A4C\] {
+  color: #5EEAD4;
+}
+
+.theme-night .text-\[\#B45309\],
+.theme-night .text-\[\#7A4D00\],
+.theme-night .text-\[\#8A5600\],
+.theme-night .text-\[\#92400E\] {
+  color: #FCD34D;
+}
+
+/* Preserve dark bronze text on bright warm-gold badges */
+.theme-night .from-\[\#FFF7DA\] .text-\[\#8A5600\],
+.theme-night .from-\[\#FFF6D6\].text-\[\#8A5600\] {
+  color: #8A5600;
+}
+
+.theme-night .text-\[\#B42318\] {
+  color: #FCA5A5;
+}
+
+/* Tactile Card Shadows -> Deep Midnight Blue */
+.theme-night .shadow-\[0_6px_0_0_\#D5DFCA\],
+.theme-night .shadow-\[0_5px_0_0_\#DCE4D2\],
+.theme-night .shadow-\[0_4px_0_0_\#DCE4D2\],
+.theme-night .shadow-\[0_4px_0_0_\#CCE4D4\],
+.theme-night .shadow-\[0_3px_0_0_\#DCE4D2\],
+.theme-night .shadow-\[0_3px_0_0_\#E1E6D9\],
+.theme-night .shadow-\[0_3px_0_0_\#E6D9B8\],
+.theme-night .shadow-\[0_3px_0_0_\#D2E2D2\],
+.theme-night .shadow-\[0_3px_0_0_\#E5D7BF\],
+.theme-night .shadow-\[0_3px_0_0_\#D5E1D4\],
+.theme-night .shadow-\[0_2px_0_0_\#DDE5D2\],
+.theme-night .shadow-\[0_2px_0_0_\#E3EAD9\],
+.theme-night .shadow-\[0_2px_0_0_\#EAE0CA\],
+.theme-night .shadow-\[0_2px_0_0_\#E5ECD9\] {
+  box-shadow: 0 4px 0 0 #090F22;
+}
+
